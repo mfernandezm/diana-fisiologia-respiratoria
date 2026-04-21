@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Fisiología Respiratoria Especializada - Diana</title>
+  <link rel="manifest" href="manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-layer">
+    <div class="bg-particles">
+      <div class="blob-blue"></div><div class="blob-pink"></div><div class="blob-green"></div>
+      <div class="orbit-ring ring-1"></div><div class="orbit-ring ring-2"></div>
+      <div class="planet planet-1"></div><div class="planet planet-2"></div><div class="planet planet-3"></div>
+      <div class="nebula" style="top:20%; left:30%; width:300px; height:300px; background:var(--accent-purple);"></div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="certModal">
+    <div class="certificate">
+      <div class="cert-icon">🩺🏆</div>
+      <h2>¡Honores en Fisiología!</h2>
+      <p>Certificamos oficialmente a la futura colega y experta</p>
+      <div class="cert-name">Dianita</div>
+      <p>En el curso avanzado de <strong>Fisiología Respiratoria Médica (Guyton)</strong></p>
+      <p style="margin-top: 15px; color: var(--accent-cyan);">20/20 Retos Clínicos Completados</p>
+      <p id="cert-date" style="font-size: 0.9em; margin-top:20px; opacity:0.6;"></p>
+      <button id="cert-retry-btn" class="cert-btn" style="background:var(--accent-blue); color:#fff; margin-top:20px; display:none;" onclick="resetGame()">Empezar de Nuevo</button>
+    </div>
+  </div>
+  <button class="sidebar-toggle" onclick="toggleSidebar()">◀</button>
+  <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Fisiología</h2>
+        <div class="sub">Respiratoria - Guyton</div>
+      </div>
+      <div class="sidebar-level">I: Mecánica</div>
+      <div class="sidebar-item" onclick="goToSection(0)">
+        <span class="section-num">1</span>
+        <span class="title">Inspiración y Espiración</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(1)">
+        <span class="section-num">2</span>
+        <span class="title">Presión Pleural</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(2)">
+        <span class="section-num">3</span>
+        <span class="title">Presión Alveolar</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(3)">
+        <span class="section-num">4</span>
+        <span class="title">Presión Transpulmonar</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(4)">
+        <span class="section-num">5</span>
+        <span class="title">Distensibilidad Pulmonar (Compliance)</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(5)">
+        <span class="section-num">6</span>
+        <span class="title">El Surfactante</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(6)">
+        <span class="section-num">7</span>
+        <span class="title">Volúmenes y Capacidades</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-level">II: Circulación</div>
+      <div class="sidebar-item" onclick="goToSection(7)">
+        <span class="section-num">1</span>
+        <span class="title">Espacio Muerto Anatómico</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(8)">
+        <span class="section-num">2</span>
+        <span class="title">Circulación Pulmonar</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(9)">
+        <span class="section-num">3</span>
+        <span class="title">Zonas de flujo de West</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(10)">
+        <span class="section-num">4</span>
+        <span class="title">El Edema Pulmonar</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-level">III: Membrana</div>
+      <div class="sidebar-item" onclick="goToSection(11)">
+        <span class="section-num">1</span>
+        <span class="title">Difusión e Intercambio</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(12)">
+        <span class="section-num">2</span>
+        <span class="title">Solubilidad del CO2</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(13)">
+        <span class="section-num">3</span>
+        <span class="title">Cociente Ventilación-Perfusión (V/Q)</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-level">IV: Regulación</div>
+      <div class="sidebar-item" onclick="goToSection(14)">
+        <span class="section-num">1</span>
+        <span class="title">Hemoglobina (Hb)</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(15)">
+        <span class="section-num">2</span>
+        <span class="title">Efectos Bohr y Haldane</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(16)">
+        <span class="section-num">3</span>
+        <span class="title">Transporte del Dióxido de Carbono</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(17)">
+        <span class="section-num">4</span>
+        <span class="title">Control Respiratorio Bulbar</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(18)">
+        <span class="section-num">5</span>
+        <span class="title">Quimiorreceptores</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(19)">
+        <span class="section-num">6</span>
+        <span class="title">Quimiorreceptores Periféricos</span>
+        <span class="status-icon"></span>
+      </div>
+    </aside>
+    <main class="main-content">
+      <div class="progress-container">
+        <div class="progress-header">
+          <span class="progress-text">0/20 secciones completadas</span>
+        </div>
+        <div class="progress-dots"></div>
+      </div>
+      <div class="container">
+        <header class="hero">
+          <h1>Fisiología: Guyton-to-Hero</h1>
+          <div class="subtitle">¡Hola Dianita! Vamos a hackear la fisiología más compleja con facilidad médica.</div>
+          <div class="team-badge">Universitaria + Fisioterapeuta Pro</div>
+        </header>
+        <div class="section" id="s1_1">
+          <div class="card">
+            <h2><span class="badge badge-pink">1_1</span> Inspiración y Espiración</h2>
+            <h3>Los motores del aire</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>De acuerdo a Guyton, los pulmones pueden expandirse y contraerse de dos maneras: mediante el movimiento hacia abajo y hacia arriba del diafragma para alargar o acortar la cavidad torácica, y mediante la elevación y el descenso de las costillas. La respiración tranquila normal se consigue casi totalmente por el primer mecanismo.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_1">
+            <h3>🧠 Examen Clínico 1_1</h3>
+            <p>Durante la respiración tranquila, ¿qué músculo es el principal responsable de la inspiración?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_1', this, 'a')" data-fb="No, son accesorios.">
+                <span class="opt-letter">A</span>
+                Esternocleidomastoideo
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_1', this, 'b')" data-fb="¡Correcto Dianita! El diafragma arrastra los pulmones.">
+                <span class="opt-letter">B</span>
+                Diafragma
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_1', this, 'c')" data-fb="Estos ayudan en la espiración forzada.">
+                <span class="opt-letter">C</span>
+                Intercostales internos
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_1">
+            <button class="next-btn" onclick="goToSection(1)">Siguiente Turno: Presión Pleural →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_2">
+          <div class="card">
+            <h2><span class="badge badge-pink">1_2</span> Presión Pleural</h2>
+            <h3>Aspiración continua</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>El pulmón no está adherido a la pared, flota en el líquido pleural. Hay una aspiración continua de este líquido hacia los conductos linfáticos, lo que mantiene una presión ligeramente negativa entre la pleura visceral y parietal de aproximadamente -5 cmH2O al inicio de la inspiración, bajando a -7.5 cmH2O al inspirar.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_2">
+            <h3>🧠 Examen Clínico 1_2</h3>
+            <p>¿Qué ocurre con la presión pleural durante una inspiración normal?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_2', this, 'a')" data-fb="¡Excelente! Pasa de -5 a -7.5 cmH2O.">
+                <span class="opt-letter">A</span>
+                Se vuelve más negativa
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_2', this, 'b')" data-fb="No, si fuera positiva habría colapso pulmonar.">
+                <span class="opt-letter">B</span>
+                Se vuelve positiva
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_2', this, 'c')" data-fb="La presión 0 indicaría neumotórax.">
+                <span class="opt-letter">C</span>
+                Se mantiene en 0
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_2">
+            <button class="next-btn" onclick="goToSection(2)">Siguiente Turno: Presión Alveolar →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_3">
+          <div class="card">
+            <h2><span class="badge badge-pink">1_3</span> Presión Alveolar</h2>
+            <h3>Física de los fluidos</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>Para que el aire entre a los alvéolos durante la inspiración, la presión en los alvéolos debe disminuir hasta un valor ligeramente inferior a la presión atmosférica (bajo cero). Una presión de apenas -1 cmH2O es suficiente para arrastrar 0.5 litros de aire en los 2 segundos necesarios para la inspiración.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_3">
+            <h3>🧠 Examen Clínico 1_3</h3>
+            <p>Para que suceda la espiración normal, ¿cuánto sube la presión alveolar?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_3', this, 'a')" data-fb="Eso forzaría entrada de aire, no salida.">
+                <span class="opt-letter">A</span>
+                Baja a -5 cmH2O
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_3', this, 'b')" data-fb="¡Así es! Sube a +1 cmH2O, expulsando el aire.">
+                <span class="opt-letter">B</span>
+                Sube a +1 cmH2O
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_3', this, 'c')" data-fb="Esa es la presión de la tos, no respiración normal.">
+                <span class="opt-letter">C</span>
+                Sube a +100 cmH2O
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_3">
+            <button class="next-btn" onclick="goToSection(3)">Siguiente Turno: Presión Transpulmonar →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_4">
+          <div class="card">
+            <h2><span class="badge badge-pink">1_4</span> Presión Transpulmonar</h2>
+            <h3>La fuerza de retroceso</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>La presión transpulmonar es la diferencia entre la presión alveolar y la presión pleural. Es una medida de las fuerzas elásticas de los pulmones que tienden a colapsarlos en cada punto de la expansión, denominadas 'presión de retroceso' (recoil).</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_4">
+            <h3>🧠 Examen Clínico 1_4</h3>
+            <p>¿Qué representa la presión transpulmonar?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_4', this, 'a')" data-fb="Esta es la presión transmural torácica.">
+                <span class="opt-letter">A</span>
+                Diferencia entre presión atmosférica y pleural
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_4', this, 'b')" data-fb="¡Perfecto futuro fisio! Alveolar - Pleural.">
+                <span class="opt-letter">B</span>
+                Diferencia entre presión alveolar y pleural
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_4', this, 'c')" data-fb="Eso es de circulación, no mecánica.">
+                <span class="opt-letter">C</span>
+                Presión en las arterias pulmonares
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_4">
+            <button class="next-btn" onclick="goToSection(4)">Siguiente Turno: Distensibilidad Pulmonar (Compliance) →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_5">
+          <div class="card">
+            <h2><span class="badge badge-pink">1_5</span> Distensibilidad Pulmonar (Compliance)</h2>
+            <h3>Estirando el globo</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>La distensibilidad es el volumen que se expanden los pulmones por cada aumento unitario de presión transpulmonar. En el adulto normal es de unos 200 ml por cada cmH2O. Se divide en fuerzas elásticas del tejido pulmonar (elastina y colágeno) y fuerzas producidas por la tensión superficial del líquido.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_5">
+            <h3>🧠 Examen Clínico 1_5</h3>
+            <p>¿Qué componente causa dos tercios de la fuerza elástica pulmonar total?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_5', this, 'a')" data-fb="Es 1/3 junto con elastina.">
+                <span class="opt-letter">A</span>
+                Las fibras de colágeno
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_5', this, 'b')" data-fb="Es parte del tejido, representa solo 1/3.">
+                <span class="opt-letter">B</span>
+                Las fibras de elastina
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_5', this, 'c')" data-fb="¡Exactamente! El agua alveolar tiende a encoger el pulmón.">
+                <span class="opt-letter">C</span>
+                La tensión superficial del líquido intraalveolar
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_5">
+            <button class="next-btn" onclick="goToSection(5)">Siguiente Turno: El Surfactante →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_6">
+          <div class="card">
+            <h2><span class="badge badge-pink">1_6</span> El Surfactante</h2>
+            <h3>Rompiendo la tensión</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>El surfactante es secretado por los neumocitos tipo II (que son el 10% del área alveolar). Es una mezcla de fosfolípidos (dipalmitoilfosfatidilcolina), proteínas e iones que reduce drásticamente la tensión superficial del agua impidiendo que el alvéolo colapse.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_6">
+            <h3>🧠 Examen Clínico 1_6</h3>
+            <p>¿Quién secreta el factor surfactante?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_6', this, 'a')" data-fb="Limpiadores, no secretan surfactante.">
+                <span class="opt-letter">A</span>
+                Macrófagos alveolares
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_6', this, 'b')" data-fb="Forman la barrera gaseosa.">
+                <span class="opt-letter">B</span>
+                Neumocitos tipo I
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_6', this, 'c')" data-fb="¡Sí! Son granulosos y secretan esta maravilla.">
+                <span class="opt-letter">C</span>
+                Neumocitos tipo II
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_6">
+            <button class="next-btn" onclick="goToSection(6)">Siguiente Turno: Volúmenes y Capacidades →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_7">
+          <div class="card">
+            <h2><span class="badge badge-pink">1_7</span> Volúmenes y Capacidades</h2>
+            <h3>Espirometría</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>Para entender la ventilación se usa la espirometría. Existen 4 volúmenes principales: corriente (500ml), reserva inspiratoria (3000ml), reserva espiratoria (1100ml) y residual (1200ml). Las capacidades son combinaciones de estos volúmenes.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_7">
+            <h3>🧠 Examen Clínico 1_7</h3>
+            <p>La Capacidad Vital (CV) incluye todos estos volúmenes EXCEPTO:</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_7', this, 'a')" data-fb="La CV sí incluye la reserva espiratoria.">
+                <span class="opt-letter">A</span>
+                Volumen de Reserva Espiratoria
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_7', this, 'b')" data-fb="¡Correcto! El volumen residual no se puede exhalar ni medir con un espirómetro simple.">
+                <span class="opt-letter">B</span>
+                Volumen Residual
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_7', this, 'c')" data-fb="La CV sí incluye el volumen corriente.">
+                <span class="opt-letter">C</span>
+                Volumen Corriente
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_7">
+            <button class="next-btn" onclick="goToSection(7)">Siguiente Turno: Espacio Muerto Anatómico →</button>
+          </div>
+        </div>
+        <div class="section" id="s2_1">
+          <div class="card">
+            <h2><span class="badge badge-pink">2_1</span> Espacio Muerto Anatómico</h2>
+            <h3>Aire que no intercambia</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>No todo el aire que inspiramos llega al área de intercambio gaseoso. Parte queda en las vías aéreas (nariz, faringe, tráquea). Este es el espacio muerto anatómico, cuyo volumen fisiológico promedio es de unos 150 ml.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q2_1">
+            <h3>🧠 Examen Clínico 2_1</h3>
+            <p>Si un paciente inspira 500 ml y su espacio muerto es 150 ml, ¿cuánto aire fresco llega a los alvéolos?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q2_1', this, 'a')" data-fb="¡Dianita brillante! Corriente - Espacio Muerto.">
+                <span class="opt-letter">A</span>
+                350 ml
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_1', this, 'b')" data-fb="Ese es el que se pierde.">
+                <span class="opt-letter">B</span>
+                150 ml
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_1', this, 'c')" data-fb="Eso sería la suma, no tiene sentido.">
+                <span class="opt-letter">C</span>
+                650 ml
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s2_1">
+            <button class="next-btn" onclick="goToSection(8)">Siguiente Turno: Circulación Pulmonar →</button>
+          </div>
+        </div>
+        <div class="section" id="s2_2">
+          <div class="card">
+            <h2><span class="badge badge-pink">2_2</span> Circulación Pulmonar</h2>
+            <h3>Baja presión, alto lujo</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>El ventrículo derecho bombea a la arteria pulmonar la misma cantidad de sangre que el izquierdo, pero la arteria pulmonar es muy delgada y distensible. La presión arterial pulmonar sistólica es de 25 mmHg y la diastólica de 8 mmHg, comparada con los 120/80 de la sistémica.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q2_2">
+            <h3>🧠 Examen Clínico 2_2</h3>
+            <p>¿Cuál es la presión arterial pulmonar media aproximada?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q2_2', this, 'a')" data-fb="Eso es sistémico.">
+                <span class="opt-letter">A</span>
+                90 mmHg
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_2', this, 'b')" data-fb="¡Acertaste! Se calcula y oscila cerca de los 15 mmHg.">
+                <span class="opt-letter">B</span>
+                15 mmHg
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_2', this, 'c')" data-fb="Esa es la sistólica pulmonar máxima!">
+                <span class="opt-letter">C</span>
+                25 mmHg
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s2_2">
+            <button class="next-btn" onclick="goToSection(9)">Siguiente Turno: Zonas de flujo de West →</button>
+          </div>
+        </div>
+        <div class="section" id="s2_3">
+          <div class="card">
+            <h2><span class="badge badge-pink">2_3</span> Zonas de flujo de West</h2>
+            <h3>La gravedad importa</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>La gravedad afecta tremendamente el pulmón. En bipedestación, el vértice pulmonar tiene 15 mmHg menos de presión, mientras la base tiene 8 mmHg más. Esto crea tres zonas: en la Zona 1 no habría flujo (anormal), Zona 2 flujo intermitente (vértices) y Zona 3 flujo continuo (bases).</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q2_3">
+            <h3>🧠 Examen Clínico 2_3</h3>
+            <p>En el pulmón sano de una persona de pie o sentada, ¿qué zonas de flujo existen principalmente?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q2_3', this, 'a')" data-fb="Un pulmón sano no tiene Zona 1 bajo esfuerzo normal.">
+                <span class="opt-letter">A</span>
+                Solamente Zona 1
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_3', this, 'b')" data-fb="¡Excelente! Si te acuestas todo se vuelve Zona 3.">
+                <span class="opt-letter">B</span>
+                Zonas 2 en vértices y Zona 3 en bases
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_3', this, 'c')" data-fb="Solo cuando te acuestas o haces gran ejercicio.">
+                <span class="opt-letter">C</span>
+                Zonas 3 en todo el pulmón
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s2_3">
+            <button class="next-btn" onclick="goToSection(10)">Siguiente Turno: El Edema Pulmonar →</button>
+          </div>
+        </div>
+        <div class="section" id="s2_4">
+          <div class="card">
+            <h2><span class="badge badge-pink">2_4</span> El Edema Pulmonar</h2>
+            <h3>El límite de seguridad</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>El drenaje linfático de los pulmones es tan eficiente que genera presión intersticial negativa, mantiendo el alvéolo seco. Si la presión capilar pulmonar sube de 7 a 28 mmHg, el agua inunda los alvéolos provocando edema y asfixia rápida.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q2_4">
+            <h3>🧠 Examen Clínico 2_4</h3>
+            <p>¿Cuál es la causa más común por la que la presión capilar pulmonar subiría induciendo edema?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q2_4', this, 'a')" data-fb="¡Exacto! La sangre se estanca hacia atrás en los pulmones.">
+                <span class="opt-letter">A</span>
+                Insuficiencia cardíaca izquierda (ej: estenosis mitral)
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_4', this, 'b')" data-fb="Causa edema sistémico, no pulmonar.">
+                <span class="opt-letter">B</span>
+                Cor Pulmonale (falla derecha)
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_4', this, 'c')" data-fb="Esto disminuiría todas las presiones.">
+                <span class="opt-letter">C</span>
+                Hemorragia severa
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s2_4">
+            <button class="next-btn" onclick="goToSection(11)">Siguiente Turno: Difusión e Intercambio →</button>
+          </div>
+        </div>
+        <div class="section" id="s3_1">
+          <div class="card">
+            <h2><span class="badge badge-pink">3_1</span> Difusión e Intercambio</h2>
+            <h3>La membrana alveolocapilar</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>El grosor de la membrana respiratoria en algunas zonas es de apenas 0.2 micrómetros (¡100 veces menos que el grosor de un pelo humano!), y su área superficial combinada equivale al tamaño de una cancha de tenis.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q3_1">
+            <h3>🧠 Examen Clínico 3_1</h3>
+            <p>¿Cuál es el factor principal que determina la tasa a la cual el O2 atraviesa la membrana?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q3_1', this, 'a')" data-fb="No requiere energía, es difusión pasiva.">
+                <span class="opt-letter">A</span>
+                Transporte activo ATPasa
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_1', this, 'b')" data-fb="¡Acertaste! Se rige 100% por diferencia de presiones (Ley de Fick).">
+                <span class="opt-letter">B</span>
+                Gradiente de presión parcial de gases
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_1', this, 'c')" data-fb="Mecanismo para líquidos.">
+                <span class="opt-letter">C</span>
+                Pinocitosis
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s3_1">
+            <button class="next-btn" onclick="goToSection(12)">Siguiente Turno: Solubilidad del CO2 →</button>
+          </div>
+        </div>
+        <div class="section" id="s3_2">
+          <div class="card">
+            <h2><span class="badge badge-pink">3_2</span> Solubilidad del CO2</h2>
+            <h3>Gases a la carrera</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>Bajo las mismas diferencias de presión, el dióxido de carbono difunde a través de los líquidos tisulares 20 veces más rápido que el oxígeno. Es gracias a su altísima solubilidad.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q3_2">
+            <h3>🧠 Examen Clínico 3_2</h3>
+            <p>Si una membrana se fibrosa (engrosa), ¿qué gas se afectará primero en su intercambio sanguíneo?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q3_2', this, 'a')" data-fb="¡Excelente fisioterapeuta! Por ser menos difusible, el O2 cae más rápido.">
+                <span class="opt-letter">A</span>
+                El Oxígeno (O2)
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_2', this, 'b')" data-fb="Falso, el CO2 pasa fácil incluso si la membrana está dañada.">
+                <span class="opt-letter">B</span>
+                El Dióxido de Carbono (CO2)
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_2', this, 'c')" data-fb="No, el O2 tiene desventaja molecular.">
+                <span class="opt-letter">C</span>
+                Ambos por igual
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s3_2">
+            <button class="next-btn" onclick="goToSection(13)">Siguiente Turno: Cociente Ventilación-Perfusión (V/Q) →</button>
+          </div>
+        </div>
+        <div class="section" id="s3_3">
+          <div class="card">
+            <h2><span class="badge badge-pink">3_3</span> Cociente Ventilación-Perfusión (V/Q)</h2>
+            <h3>Sincronizando el aire y la sangre</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>No todos los alvéolos reciben igual cantidad de aire y sangre. En la parte superior del pulmón tenemos una relación V/Q elevada (ventilación excedente o perfusión baja), espacio muerto fisiológico. En la base, la relación V/Q es baja (shunt fisiológico).</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q3_3">
+            <h3>🧠 Examen Clínico 3_3</h3>
+            <p>Si tenemos obstrucción total de la vía respiratoria pero el flujo sanguíneo es normal, ¿cuánto es el cociente V/Q?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q3_3', this, 'a')" data-fb="¡Correcto! Ventilación (0) sobre Perfusión (Q) resulta en cero (Cortocircuito).">
+                <span class="opt-letter">A</span>
+                Cero (V/Q = 0)
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_3', this, 'b')" data-fb="0.8 es lo ideal fisiológico.">
+                <span class="opt-letter">B</span>
+                Normal (0.8)
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_3', this, 'c')" data-fb="Infinito sería flujo sanguíneo obstruido (Embolia pulmonar).">
+                <span class="opt-letter">C</span>
+                Infinito
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s3_3">
+            <button class="next-btn" onclick="goToSection(14)">Siguiente Turno: Hemoglobina (Hb) →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_1">
+          <div class="card">
+            <h2><span class="badge badge-pink">4_1</span> Hemoglobina (Hb)</h2>
+            <h3>El camión de transporte</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>Apenas un 3% de oxígeno va disuelto en agua del plasma. El 97% restante va aferrado reversiblemente al centro de hierro del grupo hemo de la Hemoglobina. ¡Cada glóbulo rojo lleva millones!</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_1">
+            <h3>🧠 Examen Clínico 4_1</h3>
+            <p>¿Cuál es la función natural de la hemoglobina según Guyton?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_1', this, 'a')" data-fb="Transporta poco CO2 (afinidad carbamino), el CO2 viaja más como bicarbonato.">
+                <span class="opt-letter">A</span>
+                Disolver el CO2 celular exclusivamente
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_1', this, 'b')" data-fb="¡Súper! La Hb actúa como un poderoso 'tampón' tisular de oxígeno.">
+                <span class="opt-letter">B</span>
+                Mantener la PO2 capilar de los tejidos entre 15 y 40 mmHg de manera estabilizada
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_1', this, 'c')" data-fb="Falso y un poco gracioso.">
+                <span class="opt-letter">C</span>
+                Crear surfactante rojo
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_1">
+            <button class="next-btn" onclick="goToSection(15)">Siguiente Turno: Efectos Bohr y Haldane →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_2">
+          <div class="card">
+            <h2><span class="badge badge-pink">4_2</span> Efectos Bohr y Haldane</h2>
+            <h3>Sueltalo donde se necesite</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>El efecto Bohr describe que cuando aumenta el CO2 o baja el pH en los músculos ejercitados, la hemoglobina 'pierde afinidad' por el oxígeno y lo suelta fácilmente allí. El efecto Haldane es lo opuesto en los pulmones respecto al CO2.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_2">
+            <h3>🧠 Examen Clínico 4_2</h3>
+            <p>En un músculo durante ejercicio (mucho CO2, mucho ácido, mucho calor): ¿Qué ocurre con la curva de disociación de la Hg?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_2', this, 'a')" data-fb="¡Claro! Desplazamiento a la derecha significa MENOS afinidad, soltando el aire celular.">
+                <span class="opt-letter">A</span>
+                Se desplaza a la derecha (libera O2)
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_2', this, 'b')" data-fb="Eso ocurriría si el músculo estuviera helado.">
+                <span class="opt-letter">B</span>
+                Se desplaza a la izquierda (retiene O2)
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_2', this, 'c')" data-fb="Cambiando condiciones cambia afinidad.">
+                <span class="opt-letter">C</span>
+                No cambia
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_2">
+            <button class="next-btn" onclick="goToSection(16)">Siguiente Turno: Transporte del Dióxido de Carbono →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_3">
+          <div class="card">
+            <h2><span class="badge badge-pink">4_3</span> Transporte del Dióxido de Carbono</h2>
+            <h3>Bicarbonato al rescate</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>El transporte de CO2 en la sangre en condiciones normales se hace de 3 formas. La principal de ellas ocurre dentro del glóbulo rojo gracias a la enzima Anhidrasa Carbónica, que combina CO2 y agua.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_3">
+            <h3>🧠 Examen Clínico 4_3</h3>
+            <p>¿En qué forma viaja la inmensa mayoría (~70%) del CO2 en la sangre venosa hacia los pulmones?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_3', this, 'a')" data-fb="Esto es un ~20%">
+                <span class="opt-letter">A</span>
+                Carbaminohemoglobina
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_3', this, 'b')" data-fb="¡Bravo! El Bicarbonato es el rey del transporte y balance de pH.">
+                <span class="opt-letter">B</span>
+                En forma de Bicarbonato (HCO3-)
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_3', this, 'c')" data-fb="Burbujas en plasma causarían embolia de descompresión.">
+                <span class="opt-letter">C</span>
+                Disuelto en plasma como burbujas
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_3">
+            <button class="next-btn" onclick="goToSection(17)">Siguiente Turno: Control Respiratorio Bulbar →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_4">
+          <div class="card">
+            <h2><span class="badge badge-pink">4_4</span> Control Respiratorio Bulbar</h2>
+            <h3>El piloto automático</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>El centro respiratorio se compone de redes neuronales en el bulbo raquídeo y la protuberancia. El 'Grupo Respiratorio Dorsal' manda impulsos rítmicos al diafragma (la rampa inspiratoria). El neumotáxico ayuda a 'apagar' esa inspiración antes de inflamarse de más.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_4">
+            <h3>🧠 Examen Clínico 4_4</h3>
+            <p>¿Qué sucedería si cortáramos el tallo cerebral por debajo del bulbo raquídeo?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_4', this, 'a')" data-fb="No habría comunicación nerviosa con el diafragma.">
+                <span class="opt-letter">A</span>
+                Empezaríamos a jadear rápido
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_4', this, 'b')" data-fb="¡Tremendo fisioterapeuta! Así es, la sección debajo del bulbo interrumpe los nervios frénicos y produce la muerte.">
+                <span class="opt-letter">B</span>
+                Cese total de la respiración
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_4', this, 'c')" data-fb="Es central, no obstructiva.">
+                <span class="opt-letter">C</span>
+                Apnea obstructiva de sueño
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_4">
+            <button class="next-btn" onclick="goToSection(18)">Siguiente Turno: Quimiorreceptores →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_5">
+          <div class="card">
+            <h2><span class="badge badge-pink">4_5</span> Quimiorreceptores</h2>
+            <h3>Vigilantes Químicos Centrales</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>El área quimiosensible central del cerebro está casi en la superficie anterior del bulbo raquídeo. A diferencia de lo que uno pensaría, NO es sensible a la falta de oxígeno, sino a excitaciones indirectas por el CO2.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_5">
+            <h3>🧠 Examen Clínico 4_5</h3>
+            <p>¿Cuál molécula estimula directamente a las neuronas del área quimiosensible central de la respiración?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_5', this, 'a')" data-fb="La falta de O2 es medida por glomos periféricos carotídeos.">
+                <span class="opt-letter">A</span>
+                El O2 molecular libre
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_5', this, 'b')" data-fb="El láctico no cruza la barrera hematoencefálica.">
+                <span class="opt-letter">B</span>
+                El ácido láctico en sangre
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_5', this, 'c')" data-fb="¡Exacto! El CO2 pulmonar cruza al cerebro, se hidrata, forma H+ y activa el sistema.">
+                <span class="opt-letter">C</span>
+                Los Iones Hidrógeno (H+) dentro del líquido cefalorraquídeo
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_5">
+            <button class="next-btn" onclick="goToSection(19)">Siguiente Turno: Quimiorreceptores Periféricos →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_6">
+          <div class="card">
+            <h2><span class="badge badge-pink">4_6</span> Quimiorreceptores Periféricos</h2>
+            <h3>La alarma de hipoxia</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 20 C20 20 15 40 15 60 C15 80 25 80 35 70 C40 60 45 40 45 30 Z" fill="var(--accent-pink)" opacity="0.8"/><path d="M70 20 C80 20 85 40 85 60 C85 80 75 80 65 70 C60 60 55 40 55 30 Z" fill="var(--accent-pink)" opacity="0.8"/><rect x="47" y="10" width="6" height="30" fill="#fff" rx="2"/></svg></div>
+            <p><strong>Dianita</strong>, este es un principio celular y clínico clave:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">🔬</span>
+              <span>Mientras el cerebro cuida del exceso de CO2, los cuerpos carotídeos localizados en las bifurcaciones de nuestras arterias carótidas envían señales al nervio glosofaríngeo (IX par) y vago (X par) ¡son los guardias anti-asfixia! Su flujo sanguíneo por gramo de tejido es asombrosamente inmenso.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_6">
+            <h3>🧠 Examen Clínico 4_6</h3>
+            <p>¿Cuándo se activan fuertemente los quimiorreceptores CAROTÍDEOS de Diana si sube de paseo a una cima a más de 5000 metros de altura?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_6', this, 'a')" data-fb="¡Perfecto! Entre 30 y 60 mmHg estas células disparan la alarma extrema ventilatoria en Hipoxia.">
+                <span class="opt-letter">A</span>
+                Cuando la PO2 arterial cae por debajo de 60 mmHg
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_6', this, 'b')" data-fb="El O2 los deprime, no los activa.">
+                <span class="opt-letter">B</span>
+                Cuando inhala oxígeno puro
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_6', this, 'c')" data-fb="El bicarbonato no pasa a carótidas tan directamente.">
+                <span class="opt-letter">C</span>
+                Cuando acumula bicarbonato
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_6">
+            <button class="next-btn" onclick="showCertificate()">¡Obtener Certificación! 🩺</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js")
+          .then(registration => console.log("SW registrado: ", registration.scope))
+          .catch(err => console.log("SW error registro: ", err));
+      });
+    }
+  </script>
+</body>
+</html>
